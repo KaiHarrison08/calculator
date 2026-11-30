@@ -26,13 +26,13 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: The test was to implement the function from batch_calculator into a new script and run a set of parameters through it to ensure that it was running correctly.
+- Expected result and actual failure: The expected result from the parameters ("multiply", "4", "3") was ("OK", "12.0", ""), however the actual result was a NotImplementedError
+- Before/fix commits: d04fae3208e95f17f9ad07715cdb6f60f12f4906
+- Failing/passing local runs: The commands (python3 -m pytest -v > evidence/local-after.txt 2>&1) and (cat evidence/local-after.txt) were used to run the tests which initally gave 6 passes and 1 fail (the fail being the test from batch_calculator.py), after the fix all 7 tests were passed.
+- Failing/passing CI runs: The url for the CI run before the fix is = https://github.com/KaiHarrison08/calculator/actions/runs/45422318795/job/138544882536 and the url from after the fix is https://github.com/KaiHarrison08/calculator/actions/runs/45424354198/job/138552145972, these have both been saved in the evidence folder alongside the corresponding hashes.
+- CI diagnosis: Originally the CI merge failed due to the error raised in the test for the batch_calculator, I was required to fix this step before being able to merge the branch to main.
+- Cause and implementation fix: I moved the raise of the error beneath the code that processed a calculation so it ran after the return and is not raised unless something fails with the function.
 
 ## 3. Repeatable checks and local hook
 
