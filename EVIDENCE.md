@@ -36,11 +36,11 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: the script /h-drive/calculator/check.sh is run before a commit using the pre commit file in .git/hooks/pre-commit
+- Prerequisites and hook installation: source /opt/python-venv/sccm-4910/bin/activate must be run as the environment contains pytest which is necessary for running check.sh, otherwise run pip install -U pytest to gain access to pytest
+- Blocked commit attempt: git commit -m "Pre commit test 5" was run which returned two failed tests (intentionally placed within the code to check the hook) and blocked the commit, git status still showed that calculator.py needed to be committed to the main branch (screenshot of this in the evidence folder)
+- Permitted commit after the fix: Once the change was fixed and I attempted to commit the file again the test was run passed and the working tree came up clean after git status was run, hash = 6abcf65a699537d436c37b9503821143ee762f9a
+- Hook limitations and independent CI checks: the hook will only check errors specified within the test files meaning some logic errors can still be committed under the radar
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
