@@ -1,0 +1,7 @@
+FROM docker.io/library/python:3.11-slim
+WORKDIR /app
+COPY calculator.py .
+COPY batch_calculator.py .
+COPY exam.py .
+COPY smoke_test.py .
+CMD ["python", "smoke_check.py"]
