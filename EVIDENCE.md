@@ -62,9 +62,9 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: a0c8e4cf3e170105cc21e80001d32148dfe970f5
+- Documented setup and commands tried: README.md is within the calculator repository
+- Outcome and any limitations: The batch calculator and its tests ran smoothly as well as the pre commit hook, however, the dockerfile and container did not run the smoke test I created.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
