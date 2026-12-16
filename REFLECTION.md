@@ -1,0 +1,11 @@
+I designed my smoke test to import a separate python program which contains two variables, one to represent a set of calculations and another to represent the expected outputs. I did this so the calculations file can be altered separately to run any tests without having to modify the smoke test program. This means a user can create any file with same name and their own set of variables when they may not have access to all of the repository.
+
+I tested the batch calculator using a separate python file named test batch calculator, this implemented the same logic as test calculator and gives a set of inputs into the process_calculation function which is called by importing batch calculator into the test program.
+
+To diagnose a failure whilst implementing the coursework into my main branch, I found that the test on the process_calculation function was not being run under check.sh and to find the source of this error I followed the same steps to test the other arithmetic functions. Whilst doing this I found that the batch calculator program was not being imported at the start of the test.
+
+The continuous integration was already implemented from the lab work and running the pulls from the main branch operated the same as it did during the lab tasks. This meant I could easily pull the coursework branch to the main provided the main had not received any changes since the last commit. When running check.sh I needed to install the sccm 4910 environment to ensure pytest would be able to run, if not then I would not be able to make any commits due to the pre commit hook which had to run in order to commit any changes.
+
+When it came to building the docker image and container I simply followed the same steps as in the lab sessions but implementing my own smoke test built in step seven. As well as this I also ensured I kept the version I was releasing up to date with my previous releases.
+
+If I were to make any improvements to this work I would better organise myself and make sure I clearly understood what I wanted my outcomes to be before making any changes or commits to the main branch as doing this cluttered my repository with incorrect functions and files. This made it harder to de-clutter and make the correct commits leading to my work not being on a level that represents my ability with these tools.
