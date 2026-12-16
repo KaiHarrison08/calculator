@@ -47,18 +47,18 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: running the image using podman run returned the output that is shown in the screenshot podmanRunOut.png in the evidence folder
+- Container build/run commands and image tag: podman build -t eam:1.0.0 . and the image tag is 1.1.3
+- Input/output transfer: the files enter the container through the file dockerfile1
+- Mixed-run interpretation: Running the image using podman returned a set of correct answers to pair with the question set provided by exam.uraz
+- Python version and Docker environment: python version = 3.12.3 docker environment = 4.9.3
 
-## 5. Container checks in CI during development
+## 5. Container checks in CI during developmentssssss
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: url = https://github.com/KaiHarrison08/calculator/actions/runs/48482813297 / hash = eb87cd7ed386a892a82407ecf12d396f499368f7 / the files are all submitted on moodle
+- Test gate, image build and smoke-test outcomes: To build the smoke test, I created a file python that imported the process calculation function from batch_calculator.py as well as two variables of calculations and expected results which get compared and printed out when run. To build the image I followed the steps from the week 8 lab whilst replacing the related files with the ones I had modified.
+- Smoke fixture and expected-output check: The inputted calculations for the smoke check were, [3, "+", 5], [4, "-", 1], [12, "*", 2], [16, "/", 4], [9, "/", 0], the expected outcomes were ("OK", 8, ""), ("OK", 3, ""), ("OK", 24, ""), ("OK", 4, ""), ("ERROR", "", "DIVISION_BY_ZERO")
+- Failure handling: If a test fails the pre commit hook is still in place to stop the changes being committed to github.
 
 ## 6. Reproduction notes
 
